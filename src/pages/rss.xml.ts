@@ -14,7 +14,7 @@ const escapeXml = (value: string): string =>
 
 export const GET: APIRoute = async () => {
   const siteUrl = getSiteUrl();
-  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  const posts = await getCollection("posts");
 
   const sortedPosts = posts.sort(
     (a, b) => +new Date(b.data.published) - +new Date(a.data.published),
