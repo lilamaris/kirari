@@ -14,6 +14,10 @@ export const postLoader = (): Loader => {
       base,
     },
     async (context) => {
+      for (const entry of context.store.values() as Post[]) {
+        if (entry.data.draft) context.store.delete(entry.id);
+      }
+
       const posts = context.store.values() as Post[];
 
       for (const post of posts) {

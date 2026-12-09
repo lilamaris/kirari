@@ -14,7 +14,7 @@ const escapeXml = (value: string): string =>
 
 export const GET: APIRoute = async () => {
   const siteUrl = getSiteUrl();
-  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  const posts = await getCollection("posts");
 
   const pageCount = Math.max(
     1,

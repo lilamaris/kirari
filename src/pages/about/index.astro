@@ -10,7 +10,7 @@ import ExternalSocials from "@/components/ui/ExternalSocials.astro";
 import { routes, siteConfig, socials, themeConfig } from "@/consts";
 import { createRouteUrl, objectEntries } from "@/lib/utils";
 
-const posts = await getCollection("posts", ({ data }) => !data.draft);
+const posts = await getCollection("posts");
 
 const { avatarImgUrl } = themeConfig;
 const { title, description, authorName, authorComment } = siteConfig;
