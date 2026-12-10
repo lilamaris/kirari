@@ -19,7 +19,7 @@ interface Props {
   seo?: SeoMeta;
 }
 
-const { bannerImgUrl } = themeConfig;
+const { bannerImgUrl, enableBanner } = themeConfig;
 const { seo } = Astro.props;
 const {
   bannerHeight,
@@ -33,9 +33,10 @@ const {
 const pageWidth = contentWidth + 2 * (asideWidth + layoutGap);
 const asideOffset = navigationHeight + layoutGap;
 
+// When the banner is disabled, zero its dimensions so main content isn't offset.
 const bannerStyleVars = toStyleVars({
-  bannerHeight: `${bannerHeight}vh`,
-  bannerExtend: `${bannerExtend}vh`,
+  bannerHeight: enableBanner ? `${bannerHeight}vh` : "0vh",
+  bannerExtend: enableBanner ? `${bannerExtend}vh` : "0vh",
 });
 
 const layoutStyleVars = toStyleVars({
@@ -51,19 +52,23 @@ const categoryRoot = (await getCategoryIndex()).root;
 ---
 
 <Base seo={seo}>
-  <div
-    id="transition-banner"
-    class="anim-banner-entering transition-page-banner absolute mask-b-from-20%"
-    style={bannerStyleVars}
-  >
-    <Img
-      id="banner"
-      class="h-full"
-      src={bannerImgUrl}
-      alt="banner"
-      fetchpriority="high"
-    />
-  </div>
+  {
+    enableBanner && (
+      <div
+        id="transition-banner"
+        class="anim-banner-entering transition-page-banner absolute mask-b-from-20%"
+        style={bannerStyleVars}
+      >
+        <Img
+          id="banner"
+          class="h-full"
+          src={bannerImgUrl}
+          alt="banner"
+          fetchpriority="high"
+        />
+      </div>
+    )
+  }
 
   <Navigation class="anim-navigation-entering sticky top-0 z-50" />
 
