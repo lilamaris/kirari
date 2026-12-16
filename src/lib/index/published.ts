@@ -50,7 +50,7 @@ const buildPublishedIndex = (posts: Post[]): PublishedIndex => {
 
   for (const year of objectKeys(index)) {
     const yearEntry = index[year];
-    yearEntry.months.sort((a, b) => a.month - b.month);
+    yearEntry.months.sort((a, b) => b.month - a.month);
 
     let totalPostCount = 0;
     for (const month of yearEntry.months) {
