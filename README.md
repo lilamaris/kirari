@@ -1,7 +1,7 @@
 # Kirari
 
 `Kirari`는 Astro 기반 블로그 템플릿입니다.  
-사이트 정보, 테마 값, 레이아웃 폭 같은 핵심 커스터마이징 포인트를 [`src/consts.ts`](src/consts.ts)에 모아두어, 컴포넌트 내부를 깊게 수정하지 않고도 빠르게 블로그를 자신의 스타일에 맞출 수 있도록 구성했습니다.
+사이트 정보, 테마 값, 레이아웃 폭 같은 핵심 커스터마이징 포인트를 [`src/consts.ts`](src/consts.ts)에 모아뒀습니다. 컴포넌트 내부를 깊게 수정하지 않고도 블로그를 자신의 스타일에 빠르게 맞출 수 있습니다.
 
 ## 특징
 
@@ -10,7 +10,7 @@
 - Astro Content Collections 기반 포스트 로딩
 - 글 읽기 시간, 이전 글/다음 글, 시리즈 값 자동 계산
 - `/blog`, `/about`, `/index` 아카이브 페이지 자동 생성
-- 연도, 카테고리, 태그, 시리즈 기준 인덱스 페이지 제공
+- 연도, 카테고리, 태그 기준 인덱스 페이지 제공
 - RSS, sitemap, robots.txt, web manifest 생성
 - 목차(Table of Contents), 페이지 전환, 테마 전환용 UI 포함
 
@@ -57,7 +57,6 @@ pnpm dev
 │   ├── consts.ts
 │   ├── content.config.ts
 │   └── types.ts
-├── docker/
 ├── scripts/
 └── package.json
 ```
@@ -132,7 +131,7 @@ export const themeConfig = {
 - `bannerImgUrl`: 상단 배너 이미지
 - `thumbnailFallbackImgUrl`: 포스트 대표 이미지가 없을 때 사용할 기본 썸네일
 
-`thumbnailOption`, `enableBanner`, `enableHueControl`, `enableThemeControl` 같은 필드도 설정 객체에 포함되어 있습니다. 현재 프로젝트를 확장할 때 제어 플래그로 활용하기 좋으며, 사용 전에는 해당 값이 실제 UI 분기에 연결되어 있는지 함께 확인하는 편이 안전합니다.
+`thumbnailOption`, `enableBanner`, `enableHueControl`, `enableThemeControl` 같은 필드도 설정 객체에 포함되어 있습니다. 현재 프로젝트를 확장할 때 제어 플래그로 활용하기 좋으며 사용 전에는 해당 값이 실제 UI 분기에 연결되어 있는지 함께 확인하는 것이 안전합니다.
 
 ### 3. 레이아웃 설정
 
@@ -184,7 +183,6 @@ src/content/posts/
 title: Hello World
 description: 첫 글입니다.
 published: 2026-03-23
-categories: dev
 tags:
   - astro
   - blog
@@ -198,7 +196,6 @@ image: ../../assets/demo-banner.jpg
 - `title`: 글 제목
 - `description`: 글 요약
 - `published`: 발행일
-- `categories`: 카테고리 문자열
 - `tags`: 태그 배열
 - `draft`: `true`이면 목록/페이지/피드에서 제외
 - `image`: 포스트 대표 이미지
@@ -207,9 +204,9 @@ image: ../../assets/demo-banner.jpg
 
 - `minutes`: 읽기 시간
 - `newerPostRef`, `olderPostRef`: 이전/다음 글 연결
-- `series`: 폴더 이름 기준 자동 계산
+- `categories`: 폴더 경로 기준 자동 계산
 
-예를 들어 `src/content/posts/astro/first-post.md`처럼 작성하면 `series`는 `astro`로 계산되고, 루트에 작성하면 `standalone`으로 처리됩니다.
+예를 들어 `src/content/posts/astro/first-post.md`처럼 작성하면 카테고리는 `astro`로 계산되고, 루트에 작성하면 카테고리가 없습니다.
 
 ## 생성되는 페이지
 
@@ -218,9 +215,9 @@ image: ../../assets/demo-banner.jpg
 - `/blog/:page`: 페이지네이션 목록
 - `/blog/:id`: 포스트 상세
 - `/about`: 소개 페이지
-- `/index`: 아카이브 메인
-- `/index/publishedYear`, `/index/categories`, `/index/tags`, `/index/series`: 축별 인덱스
-- `/index/:type/:name`: 그룹 상세 아카이브
+- `/index`: 아카이브 메인 (연도/월 타임라인)
+- `/index/categories`, `/index/tags`: 축별 인덱스
+- `/index/categories/:name`, `/index/tags/:name`: 그룹 상세 아카이브
 - `/rss.xml`: RSS 피드
 - `/sitemap.xml`: 사이트맵
 - `/robots.txt`: robots 정책
@@ -229,13 +226,11 @@ image: ../../assets/demo-banner.jpg
 ## SEO와 배포 시 참고사항
 
 - 배포 주소가 없으면 canonical URL과 절대 URL 기반 메타가 일부 비어 있을 수 있습니다.
-- RSS, sitemap, robots.txt 품질을 위해 `PUBLIC_SITE_URL` 또는 `siteConfig.siteUrl`을 설정하는 편이 좋습니다.
+- RSS, sitemap, robots.txt 품질을 위해 `PUBLIC_SITE_URL` 또는 `siteConfig.siteUrl`을 설정하는 것이 좋습니다.
 - 포스트 대표 이미지가 없으면 기본 썸네일이 Open Graph 이미지 후보로 사용됩니다.
 - 빌드 결과물은 `dist/`에 생성됩니다.
 
 ## 다음 작업 제안
-
-README 작성 후 보통 바로 이어서 하는 작업은 아래 정도입니다.
 
 1. [`src/consts.ts`](src/consts.ts)의 기본 문구와 데모 이미지를 실제 브랜드 값으로 교체
 2. `src/content/posts`에 샘플 포스트 1~2개 추가
