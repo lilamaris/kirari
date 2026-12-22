@@ -1,6 +1,6 @@
 import type { LayoutConfig, SiteConfig, ThemeConfig } from "./types";
 import demoIcon from "@/assets/demo-icon.png";
-import demoProfile from "@/assets/demo-profile.jpg";
+import profile from "@/assets/demo-profile.webp";
 import demoBanner from "@/assets/demo-banner.jpg";
 import demoThumbnail from "@/assets/demo-thumnail.png";
 
@@ -26,7 +26,7 @@ export const themeConfig: ThemeConfig = {
   recentPostCount: 3,
   postPerPage: 4,
   siteIconUrl: demoIcon,
-  avatarImgUrl: demoProfile,
+  avatarImgUrl: profile,
   bannerImgUrl: demoBanner,
   thumbnailFallbackImgUrl: demoThumbnail,
 };
